@@ -1,0 +1,62 @@
+### Variables
+@baseUrl = http://localhost:3000/api
+@userId = replace-with-actual-id
+
+### Health Check
+GET http://localhost:3000/health
+
+### Get all users
+GET {{baseUrl}}/users
+
+### Get user by ID
+GET {{baseUrl}}/users/{{userId}}
+
+### Create new user
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "name": "Test User",
+  "age": 25
+}
+
+### Create another user
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "email": "john@example.com",
+  "name": "John Doe",
+  "age": 30
+}
+
+### Update user
+PUT {{baseUrl}}/users/{{userId}}
+Content-Type: application/json
+
+{
+  "name": "Updated Name",
+  "age": 26
+}
+
+### Delete user
+DELETE {{baseUrl}}/users/{{userId}}
+
+### Test validation error - invalid email
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "email": "invalid-email",
+  "name": "Test"
+}
+
+### Test validation error - name too short
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "name": "T"
+}
