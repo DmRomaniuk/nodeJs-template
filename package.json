@@ -19,7 +19,10 @@
     "docker:dev:down": "docker-compose -f docker-compose.dev.yml down",
     "docker:prod": "docker-compose up --build",
     "docker:prod:down": "docker-compose down",
-    "docker:logs": "docker-compose logs -f app"
+    "docker:logs": "docker-compose logs -f app",
+    "db:up": "docker-compose -f docker-compose.dev.yml up -d postgres",
+    "db:down": "docker-compose -f docker-compose.dev.yml stop postgres",
+    "db:reset": "docker-compose -f docker-compose.dev.yml down -v && docker-compose -f docker-compose.dev.yml up -d postgres"
   },
   "keywords": [],
   "author": "",
